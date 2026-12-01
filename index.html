@@ -22,11 +22,11 @@ a:active,.zoom:active{opacity:.7}
 img{display:block;width:100%;height:auto}
 
 /* pinned header */
-.hdr{position:fixed;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:5fr 7fr;gap:1rem;padding:var(--pad);pointer-events:none}
+.hdr{position:absolute;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:5fr 7fr;gap:1rem;padding:var(--pad);pointer-events:none}
 .hdr a{pointer-events:auto}
 .hdr .mid{position:absolute;left:0;right:0;top:var(--pad);text-align:center;pointer-events:none}
 .hdr .r{text-align:right}
-.hdr{background:#fff}body.lock .hdr{background:#d9d9d9}
+body.lock .hdr-main{display:none}.ov .hdr{position:relative}
 /* home */
 #home{padding:12rem var(--pad) var(--pad)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
@@ -83,7 +83,7 @@ body.lock{overflow:hidden}
 </head>
 <body>
 
-<header class="hdr cap">
+<header class="hdr hdr-main cap">
   <div><a href="#" data-home>Yanran Zhao</a></div>
   <div class="r"><a href="#about">About</a>, <a href="mailto:yzhao57@artic.edu">Email</a></div>
   <div class="mid">Art &amp; Technology, School of the Art Institute of Chicago</div>
@@ -110,7 +110,7 @@ body.lock{overflow:hidden}
 </footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Project">
-  <div class="shade" data-close></div>
+  <div class="shade" data-close><div class="hdr cap"><div><a href="#" data-home>Yanran Zhao</a></div><div class="r"><a href="#about">About</a>, <a href="mailto:yzhao57@artic.edu">Email</a></div><div class="mid">Art &amp; Technology, School of the Art Institute of Chicago</div></div></div>
   <article class="panel" id="panel"></article>
 </div>
 
@@ -186,7 +186,7 @@ function go(hash){
 window.addEventListener('hashchange', route);
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-close],[data-home],[data-top],.zoom');
+  if (e.target.closest('a[href^="mailto"],a[href="#about"]')) return; const t = e.target.closest('[data-close],[data-home],[data-top],.zoom');
   if (!t) return;
   if (t.matches('[data-close]')) { e.preventDefault(); go(''); }
   else if (t.matches('[data-home]')) { e.preventDefault(); go(''); window.scrollTo(0,0); }
