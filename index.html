@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yanran Zhao Portfolio</title>
+<meta name="description" content="Portfolio of Yanran Zhao, artist and designer working across interactive installation, 3D environments and real-time media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Replica of the Cargo site yanranzhao.cargo.site.
+   Type scales with the window like Cargo: 1rem = 10px at 785px wide.
+   Serif body (Cargo "Marist") -> Source Serif 4; caption sans (Cargo "Diatype") -> Inter. */
+:root{color-scheme:light;--ink:rgba(0,0,0,.75);--pad:1.5rem}
+html{font-size:calc(100vw / 78.5)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem;line-height:1.15;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:active,.zoom:active{opacity:.7}
+.cap{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:1.15rem;line-height:1.15;font-weight:500}
+img{display:block;width:100%;height:auto}
+
+/* pinned header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:5fr 7fr;gap:1rem;padding:var(--pad);pointer-events:none}
+.hdr a{pointer-events:auto}
+.hdr .mid{position:absolute;left:0;right:0;top:var(--pad);text-align:center;pointer-events:none}
+.hdr .r{text-align:right}
+
+/* home */
+#home{padding:12rem var(--pad) var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.grid figure{margin:0}
+.grid figcaption{margin-top:.8em}
+.thumb{cursor:pointer}
+
+/* about (stacked under home) */
+#about{display:grid;grid-template-columns:4fr 8fr;gap:2rem;padding:12rem var(--pad) 0;scroll-margin-top:0}
+#about p{margin:0 0 1.15em}
+#about p:last-child{margin-bottom:0}
+
+/* footer */
+.ftr{display:grid;grid-template-columns:3fr 6fr 3fr;gap:1rem;padding:8rem var(--pad) var(--pad)}
+.ftr .m-top{display:none}
+
+/* project overlay */
+.ov{position:fixed;inset:0;z-index:20;overflow-y:auto;background:#d9d9d9;display:none;overscroll-behavior:contain}
+.ov.open{display:block}
+.ov .shade{height:20vh;cursor:pointer}
+.panel{background:#fff;min-height:80vh;padding:var(--pad) var(--pad) 3rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:2.3em}
+.cols p{margin:0 0 1.15em}
+.cols p:last-child{margin-bottom:0}
+.panel .grid img{cursor:zoom-in}
+.close{display:block;width:max-content;margin:3rem auto 0;cursor:pointer;background:none;border:0;padding:.5em;color:inherit;font:inherit}
+body.lock{overflow:hidden}
+
+/* image zoom */
+.qv{position:fixed;inset:0;z-index:40;background:rgba(255,255,255,.97);display:none;align-items:center;justify-content:center;padding:6rem;cursor:zoom-out}
+.qv.open{display:flex}
+.qv img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.qv button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;font:28px/1 Inter,sans-serif;color:var(--ink);cursor:pointer}
+.qv .prev{left:12px}.qv .next{right:12px}
+.qv .x{top:24px;right:12px;transform:none}
+
+/* mobile */
+@media (max-width:600px){
+  html{font-size:10px}
+  .hdr .mid{display:none}
+  #home{padding-top:7rem}
+  .grid{grid-template-columns:minmax(0,1fr);gap:4rem}
+  .panel .grid{gap:2rem}
+  .cols,#about{grid-template-columns:minmax(0,1fr);gap:2rem}
+  #about{padding-top:8rem}
+  .ftr{grid-template-columns:1fr 1fr}
+  .ftr .d-top,.ftr .empty{display:none}
+  .ftr .m-top{display:block;text-align:right}
+  .ov .shade{height:12vh}
+  .qv{padding:12px}
+}
+@media (prefers-reduced-motion:no-preference){.ov.open .panel{animation:up .25s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+
+<header class="hdr cap">
+  <div><a href="#" data-home>Yanran Zhao</a></div>
+  <div class="r"><a href="#about">About</a>, <a href="mailto:yzhao57@artic.edu">Email</a></div>
+  <div class="mid">Art &amp; Technology, School of the Art Institute of Chicago</div>
+</header>
+
+<main id="home">
+  <div class="grid" id="thumbs"></div>
+</main>
+
+<section id="about">
+  <div>About<br><br>Yanran Zhao<br>Chicago, IL<br><br><a href="mailto:yzhao57@artic.edu">yzhao57@artic.edu</a></div>
+  <div>
+    <p>My work examines the systems that shape everyday experience while remaining largely unseen: the extraction that sustains urban growth, the quiet negotiations through which people claim temporary space, and the ways places hold and release memory.</p>
+    <p>I approach these subjects through research-led processes, including field observation, interviews and repeated site visits, and translate them into interactive installations, 3D environments, web-based interfaces and real-time media. Across projects, I use interaction to make an underlying structure perceptible, so that audiences do not only observe a system but take part in it and notice their own position within it.</p>
+    <p>Trained in illustration, painting and graphic design, I now work across digital media, creative technology and human–computer interaction. Teaching and research experience keep my attention on how people perceive, learn and respond.</p>
+  </div>
+</section>
+
+<footer class="ftr cap">
+  <div>© 2026 Yanran Zhao</div>
+  <div class="d-top"><a href="#" data-top>Top ↑</a></div>
+  <div class="empty"></div>
+  <div class="m-top"><a href="#" data-top>Top ↑</a></div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Project">
+  <div class="shade" data-close></div>
+  <article class="panel" id="panel"></article>
+</div>
+
+<div class="qv" id="qv" aria-hidden="true">
+  <img id="qvimg" alt="">
+  <button class="prev" aria-label="Previous image">‹</button>
+  <button class="next" aria-label="Next image">›</button>
+  <button class="x" aria-label="Close image">×</button>
+</div>
+
+<script>
+{
+const P = [
+  {id:'critical-cutoff-grade', title:'Critical Cutoff Grade', thumb:'home-cc', year:'2026', n:5, pre:'cc',
+   info:['Exhibited at Chunmei Art Museum, Shanghai','<a href="https://youtu.be/CzQcmkpc5CU" target="_blank" rel="noopener">Exhibition Film ↗</a>'],
+   tags:'Interactive Installation | Web Scanning | Gesture Interaction | 3D Environment Video',
+   q:'A city grows by adding material. A mine grows by taking it away. When ore loses its value, what is the void it leaves worth?',
+   body:['Visitors scan real mineral samples with an iPad, read what each one supplies to the city, and decide whether to extract it. Extraction sends them to the main screen, where hand gestures move them through a 3D world built at the bottom of the pit.','Group project. My role: concept, web scanning interface, interaction logic, AI short film.']},
+  {id:'temporary-belonging', title:'Temporary Belonging', thumb:'home-tb', year:'2025', n:6, pre:'tb',
+   info:[],
+   tags:'Urban Observation | Interviews &amp; Mapping | Sound | Photo-Sculpture | Projection Installation',
+   q:'Can a temporary stay create a sense of belonging?',
+   body:['Subways, cafés, hotels, rented rooms: cities are full of spaces we only pass through. Yet people quietly claim them by choosing a seat, keeping a distance, putting on headphones. Starting from letters left by previous tenants in my apartment, I used observation, interviews, sound, and photo-sculpture to study how these small, temporary territories turn transit space into something personal.']},
+  {id:'vertigarden', title:'VertiGarden', thumb:'home-vg', year:'2026', n:7, pre:'vg',
+   info:[],
+   tags:'Product Design | Interviews &amp; Research | Arduino Prototyping | App UI/UX | Brand Identity',
+   q:'How can children get to know vegetables before they reach the plate?',
+   body:['VertiGarden is a mushroom-shaped vertical garden for families with picky eaters. Children plant, water, and watch their vegetables grow at home, while a companion app helps them track each stage. By the time the food reaches the table, it is something they already know and helped make.']},
+  {id:'memory-spacet', title:'Memory Space(t)', thumb:'home-ms', year:'2025', n:4, pre:'ms',
+   info:[],
+   tags:'Walking Study | Field Revisits | 3D Scanning | Point Cloud | TouchDesigner | Responsive Installation',
+   q:'We can return to the same place. Can we return to the same memory?',
+   body:['In Chicago, memories of home rarely came when I looked for them. They arrived on their own, set off by a swing, a jar of spices, a carousel. I recorded these moments, revisited one site three times, scanned and modeled it, and built a point-cloud space that keeps changing by itself. Visitors cannot control it. They can only disturb it for a while.']}
+];
+const $ = s => document.querySelector(s);
+const thumbs = $('#thumbs'), ov = $('#ov'), panel = $('#panel'), qv = $('#qv'), qvimg = $('#qvimg');
+
+thumbs.innerHTML = P.map(p =>
+  `<figure><a class="thumb" href="#${p.id}"><img src="img/${p.thumb}.jpg" alt="${p.title.replace(/&/g,'&amp;')} cover" width="1920" height="1080" loading="eager"></a>` +
+  `<figcaption class="cap"><a href="#${p.id}">${p.title}</a></figcaption></figure>`).join('');
+
+let cur = null, imgs = [], qi = 0;
+function render(p){
+  const left = [p.title, p.year, ...p.info].join('<br>');
+  const right = `<p>${p.tags}</p><p>${p.q}</p>` + p.body.map(b => `<p>${b}</p>`).join('');
+  imgs = Array.from({length:p.n}, (_, i) => `img/${p.pre}-${i+1}.jpg`);
+  panel.innerHTML =
+    `<div class="cols"><div>${left}</div><div>${right}</div></div>` +
+    `<div class="grid">${imgs.map((src,i) => `<img class="zoom" src="${src}" data-i="${i}" alt="${p.title.replace(/&/g,'&amp;')}, page ${i+1}" width="1920" height="1080" loading="lazy">`).join('')}</div>` +
+    `<button class="close" data-close>(Close)</button>`;
+}
+function openProject(p){
+  if (cur !== p.id){ render(p); ov.scrollTop = 0; }
+  cur = p.id; ov.classList.add('open'); document.body.classList.add('lock');
+  document.title = p.title.replace('&amp;','&') + ' — Yanran Zhao';
+}
+function closeProject(){
+  ov.classList.remove('open'); document.body.classList.remove('lock'); cur = null;
+  document.title = 'Yanran Zhao Portfolio';
+}
+function route(){
+  const h = location.hash.slice(1);
+  const p = P.find(x => x.id === h);
+  if (p) { openProject(p); return; }
+  closeProject();
+  if (h === 'about') document.getElementById('about').scrollIntoView();
+}
+function go(hash){
+  if (location.hash === hash || (hash === '' && !location.hash)) { route(); return; }
+  if (hash === '') { history.pushState(null, '', location.pathname + location.search); route(); }
+  else location.hash = hash;
+}
+window.addEventListener('hashchange', route);
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-close],[data-home],[data-top],.zoom');
+  if (!t) return;
+  if (t.matches('[data-close]')) { e.preventDefault(); go(''); }
+  else if (t.matches('[data-home]')) { e.preventDefault(); go(''); window.scrollTo(0,0); }
+  else if (t.matches('[data-top]')) { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }
+  else if (t.matches('.zoom')) { showQ(+t.dataset.i); }
+});
+
+function showQ(i){ qi = (i + imgs.length) % imgs.length; qvimg.src = imgs[qi]; qvimg.alt = 'Enlarged image ' + (qi+1); qv.classList.add('open'); qv.setAttribute('aria-hidden','false'); }
+function hideQ(){ qv.classList.remove('open'); qv.setAttribute('aria-hidden','true'); }
+qv.addEventListener('click', e => {
+  if (e.target.closest('.prev')) { e.stopPropagation(); showQ(qi-1); }
+  else if (e.target.closest('.next')) { e.stopPropagation(); showQ(qi+1); }
+  else hideQ();
+});
+document.addEventListener('keydown', e => {
+  if (qv.classList.contains('open')) {
+    if (e.key === 'Escape') hideQ();
+    if (e.key === 'ArrowLeft') showQ(qi-1);
+    if (e.key === 'ArrowRight') showQ(qi+1);
+  } else if (e.key === 'Escape' && ov.classList.contains('open')) go('');
+});
+
+route();
+}
+</script>
+</body>
+</html>
